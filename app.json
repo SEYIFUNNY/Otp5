@@ -1,0 +1,66 @@
+{
+  "name": "NumberPanel Sentinel",
+  "description": "🛡️ Secure OTP forwarding from NumberPanel to Telegram with live filtering and country flags",
+  "repository": "https://github.com/your-username/numberpanel-sentinel",
+  "logo": "https://raw.githubusercontent.com/your-username/numberpanel-sentinel/main/assets/logo.png",
+  "keywords": [
+    "python",
+    "telegram",
+    "bot",
+    "otp",
+    "sms",
+    "verification",
+    "numberpanel",
+    "automation",
+    "security"
+  ],
+  "website": "https://t.me/NumberPanelBot",
+  "success_url": "/",
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Your Telegram Bot Token from @BotFather",
+      "required": true
+    },
+    "CHAT_IDS": {
+      "description": "Comma separated list of Telegram Chat IDs to receive OTPs",
+      "required": true
+    },
+    "MANUAL_SESSION": {
+      "description": "PHPSESSID cookie from NumberPanel website (get from browser after login) - OR use auto login below",
+      "required": false
+    },
+    "NUMBERPANEL_USERNAME": {
+      "description": "Your NumberPanel username (for auto login - alternative to manual session)",
+      "required": false
+    },
+    "NUMBERPANEL_PASSWORD": {
+      "description": "Your NumberPanel password (for auto login)",
+      "required": false
+    },
+    "BASE_URL": {
+      "description": "NumberPanel base URL",
+      "value": "http://51.89.99.105/NumberPanel",
+      "required": false
+    },
+    "POLL_INTERVAL": {
+      "description": "How often to check for new OTPs (in seconds)",
+      "value": "15",
+      "required": false
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "addons": [],
+  "scripts": {
+    "postdeploy": "echo 'NumberPanel Sentinel deployed successfully! Configure your environment variables.'"
+  }
+}
